@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 552" width="920" height="552" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Overview: browser JavaScript posts webcam frames and answers to the Flask routes in app.py. The routes call the frame analysis, frame store and speech modules and the Gemini API. MediaPipe, MongoDB, the Google Speech API and the machine's microphone and speakers sit outside the repo.">
+  <title>maddatainter overview</title>
+  <desc>Two browser modules talk to the Flask routes in app.py. The routes call three modules in the repo and the Gemini API. Frame analysis uses MediaPipe, the frame store writes to MongoDB, and speech uses the Google Speech API plus the microphone and speakers of the machine that runs Flask.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="551" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- group panel: browser -->
+  <rect x="192" y="20" width="536" height="100" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="208" y="40" font-size="12" fill="#898781">browser</text>
+
+  <!-- group panel: Flask process -->
+  <rect x="20" y="168" width="880" height="218" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="36" y="188" font-size="12" fill="#898781">Flask process</text>
+
+  <!-- browser: core boxes -->
+  <rect x="208" y="48" width="160" height="60" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="288" y="74" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Frame capture</text>
+  <text x="288" y="93" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">video-processor.js</text>
+
+  <rect x="552" y="48" width="160" height="60" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="632" y="74" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Interview UI</text>
+  <text x="632" y="93" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">interview.js</text>
+
+  <!-- Flask routes: the hub every request goes through -->
+  <rect x="36" y="198" width="848" height="60" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="460" y="224" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Flask routes</text>
+  <text x="460" y="243" text-anchor="middle" font-size="12" fill="#52514e"><tspan font-family="Menlo, Consolas, monospace">app.py</tspan> - 8 routes on port 5004, sessions kept in an in-memory dict</text>
+
+  <!-- modules the routes call -->
+  <rect x="36" y="310" width="160" height="60" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="116" y="336" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Frame analysis</text>
+  <text x="116" y="355" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">behavior_analysis.py</text>
+
+  <rect x="208" y="310" width="160" height="60" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="288" y="336" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Frame store</text>
+  <text x="288" y="355" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">behavior_database.py</text>
+
+  <rect x="552" y="310" width="160" height="60" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="632" y="336" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Speech I/O</text>
+  <text x="632" y="355" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">speech_processor.py</text>
+
+  <!-- outside the repo -->
+  <rect x="36" y="434" width="160" height="60" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="116" y="460" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">MediaPipe</text>
+  <text x="116" y="479" text-anchor="middle" font-size="12" fill="#52514e">FaceMesh, Pose, Hands</text>
+
+  <rect x="208" y="434" width="160" height="60" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="288" y="460" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">MongoDB</text>
+  <text x="288" y="479" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">interview_db</text>
+
+  <rect x="380" y="434" width="160" height="60" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="460" y="460" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Gemini API</text>
+  <text x="460" y="479" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">gemini-pro</text>
+
+  <rect x="552" y="434" width="160" height="60" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="632" y="460" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Google Speech API</text>
+  <text x="632" y="479" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">recognize_google()</text>
+
+  <rect x="724" y="434" width="160" height="60" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="804" y="460" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Mic + speakers</text>
+  <text x="804" y="479" text-anchor="middle" font-size="12" fill="#52514e">of the Flask machine</text>
+
+  <!-- browser <-> routes -->
+  <line x1="277" y1="108" x2="277" y2="198" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="269" y="148" text-anchor="end" font-size="12" fill="#52514e">JPEG frames</text>
+  <line x1="299" y1="198" x2="299" y2="108" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="307" y="148" font-size="12" fill="#52514e">metrics</text>
+
+  <line x1="621" y1="108" x2="621" y2="198" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="613" y="148" text-anchor="end" font-size="12" fill="#52514e">answers</text>
+  <line x1="643" y1="198" x2="643" y2="108" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="651" y="148" font-size="12" fill="#52514e">questions, feedback</text>
+
+  <!-- routes <-> modules -->
+  <line x1="105" y1="258" x2="105" y2="310" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="97" y="288" text-anchor="end" font-size="12" fill="#52514e">frame</text>
+  <line x1="127" y1="310" x2="127" y2="258" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="135" y="288" font-size="12" fill="#52514e">metrics</text>
+
+  <line x1="288" y1="258" x2="288" y2="310" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="298" y="288" font-size="12" fill="#52514e">metrics</text>
+
+  <line x1="621" y1="258" x2="621" y2="310" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="613" y="288" text-anchor="end" font-size="12" fill="#52514e">text to speak</text>
+  <line x1="643" y1="310" x2="643" y2="258" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="651" y="288" font-size="12" fill="#52514e">transcript</text>
+
+  <!-- routes <-> Gemini: called straight from app.py, no module in between -->
+  <line x1="449" y1="258" x2="449" y2="434" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="441" y="344" text-anchor="end" font-size="12" fill="#52514e">prompts</text>
+  <line x1="471" y1="434" x2="471" y2="258" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="479" y="344" font-size="12" fill="#52514e">reply text</text>
+
+  <!-- modules <-> outside -->
+  <line x1="105" y1="370" x2="105" y2="434" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="97" y="414" text-anchor="end" font-size="12" fill="#52514e">RGB frame</text>
+  <line x1="127" y1="434" x2="127" y2="370" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="135" y="414" font-size="12" fill="#52514e">landmarks</text>
+
+  <line x1="288" y1="370" x2="288" y2="434" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="298" y="414" font-size="12" fill="#52514e">inserts</text>
+
+  <line x1="621" y1="370" x2="621" y2="434" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="613" y="414" text-anchor="end" font-size="12" fill="#52514e">audio</text>
+  <line x1="643" y1="434" x2="643" y2="370" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="651" y="414" font-size="12" fill="#52514e">text</text>
+
+  <polyline points="712,340 804,340 804,434" fill="none" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="796" y="414" text-anchor="end" font-size="12" fill="#52514e">listens, speaks</text>
+
+  <!-- legend: the three box kinds repeat -->
+  <rect x="36" y="518" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="58" y="530" font-size="12" fill="#52514e">repo code</text>
+  <rect x="140" y="518" width="14" height="14" rx="3" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="162" y="530" font-size="12" fill="#52514e">state</text>
+  <rect x="220" y="518" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="242" y="530" font-size="12" fill="#52514e">external library or service</text>
+</svg>
